@@ -1,0 +1,268 @@
+/* ================= NAVBAR ================= */
+
+
+.navbar {
+  width: 100%;
+  height: 85px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+/* LOGO */
+
+.logo {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(to right, #818cf8, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.linktab {
+  text-decoration: none;
+}
+
+/* NAV LINKS */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  list-style: none;
+  transition: 0.4s ease;
+}
+
+.nav-links li {
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s;
+}
+
+.nav-links li:hover {
+  color: #a78bfa;
+}
+
+/* UNDERLINE EFFECT */
+
+.nav-links li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(to right, #6366f1, #a855f7);
+  transition: 0.3s;
+}
+
+.nav-links li:hover::after {
+  width: 100%;
+}
+
+.linkStyle:hover{
+ text-decoration: none;
+}
+
+/* LOGIN BUTTON */
+
+.login-btn {
+  border: none;
+  padding: 12px 24px;
+  min-width: 120px;
+
+  border-radius: 14px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 10px 25px rgba(99,102,241,0.35);
+}
+
+.login-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(99,102,241,0.45);
+}
+
+/* DESKTOP BUTTON */
+
+.desktop-only {
+  width: auto !important;
+}
+
+/* MOBILE BUTTON */
+
+.mobile-only .login-btn {
+  width: 180px;
+}
+
+/* ================= HAMBURGER ================= */
+
+.hamburger {
+  width: 35px;
+  height: 28px;
+  position: relative;
+  cursor: pointer;
+  display: none;
+  z-index: 2000;
+}
+
+.hamburger span {
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: white;
+  border-radius: 20px;
+  transition: 0.35s ease;
+}
+
+.hamburger span:nth-child(1) {
+  top: 0;
+}
+
+.hamburger span:nth-child(2),
+.hamburger span:nth-child(3) {
+  top: 12px;
+}
+
+.hamburger span:nth-child(4) {
+  top: 24px;
+}
+
+/* ANIMATION */
+
+.hamburger.open span:nth-child(1),
+.hamburger.open span:nth-child(4) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(2) {
+  transform: rotate(45deg);
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg);
+}
+
+/* ================= OVERLAY ================= */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(3px);
+  z-index: 900;
+}
+
+/* ================= MOBILE MENU ================= */
+
+.mobile-only {
+  display: none;
+}
+
+.desktop-only {
+  display: block;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+  .navbar {
+    padding: 0 6%;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(18px);
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+
+    transition: 0.4s ease;
+    z-index: 1500;
+
+    border-left: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links li {
+    font-size: 1.15rem;
+  }
+
+  .nav-links li::after {
+    bottom: -6px;
+  }
+
+  .mobile-only .login-btn {
+    margin-top: 10px;
+    width: 180px;
+  }
+}
+
+/* EXTRA SMALL DEVICES */
+
+@media (max-width: 500px) {
+
+  .logo {
+    font-size: 1.6rem;
+  }
+
+  .navbar {
+    height: 75px;
+  }
+
+  .nav-links {
+    width: 240px;
+  }
+}
+
