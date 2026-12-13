@@ -1,5 +1,5 @@
 import "./Home.css";
-import studentImg from "../../assets/speed test-rafiki.svg";
+import studentImg from "../../assets/Speed test-rafiki.svg";
 import Navbar from "../Navbar/Navbar";
 import { Link } from "react-router-dom";
 import Footer from "../Footer";
