@@ -21,7 +21,7 @@ const Exam = () => {
       setLoading(true);
       const token = Cookies.get("myToken");
 
-      let Api = "http://localhost:8080/topscorer/student/exam/1";
+      let Api = "https://topscorer-backend-production.up.railway.app/topscorer/student/exam/1";
 
           const options = {
            method : "Get",
@@ -74,7 +74,7 @@ const submitExam = async () => {
 
   const token = Cookies.get("myToken");
 
-  const api = "http://localhost:8080/topscorer/student/submit";
+  const api = "https://topscorer-backend-production.up.railway.app/topscorer/student/submit";
 
   const answersArray = questions.map((q) => ({
     questionId: q.id,

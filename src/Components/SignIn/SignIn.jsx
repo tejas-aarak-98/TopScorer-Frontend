@@ -30,7 +30,7 @@ const SignIn = () => {
       return;
     }
 
-    const api = "http://localhost:8080/topscorer/signup";
+    const api = "https://topscorer-backend-production.up.railway.app/topscorer/signup";
 
     const userDetails = {
       name: allValues.name,
@@ -73,7 +73,7 @@ const SignIn = () => {
     setErrorMsg("");
     setMessage("");
 
-    const api = "http://localhost:8080/topscorer/verify-otp";
+    const api = "https://topscorer-backend-production.up.railway.app/topscorer/verify-otp";
 
     try {
       setLoading(true);
@@ -111,7 +111,7 @@ const SignIn = () => {
     setErrorMsg("");
     setMessage("");
 
-    const api = `http://localhost:8080/topscorer/resend-otp?email=${encodeURIComponent(allValues.email)}`;
+    const api = `https://topscorer-backend-production.up.railway.app/topscorer/resend-otp?email=${encodeURIComponent(allValues.email)}`;
 
     try {
       setLoading(true);
